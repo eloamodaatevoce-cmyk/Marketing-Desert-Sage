@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moda Feminina | Elegância e Tecnologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Neon effect */
+    .text-neon-green {
+      color: #39ff14;
+      text-shadow:
+        0 0 5px #39ff14,
+        0 0 10px #39ff14,
+        0 0 20px #39ff14,
+        0 0 40px #39ff14;
+    }
+    .text-electric-blue {
+      color: #07c0f0;
+      text-shadow:
+        0 0 5px #07c0f0,
+        0 0 10px #07c0f0,
+        0 0 20px #07c0f0,
+        0 0 40px #07c0f0;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans">
+
+  <!-- Hero Section -->
+  <header class="min-h-screen flex flex-col justify-center items-center px-6 text-center">
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-6 text-neon-green leading-tight max-w-xl">
+      Revolucione Seu Estilo com Roupas Femininas Tecnológicas
+    </h1>
+    <p class="text-lg md:text-xl mb-8 max-w-lg">
+      Conforto, design moderno e tecnologia integrada para destacar sua personalidade em qualquer ocasião.
+    </p>
+    <ul class="mb-12 space-y-3 max-w-md mx-auto text-electric-blue text-left">
+      <li>✔ Tecidos que respiram e se adaptam ao seu corpo</li>
+      <li>✔ Modelos exclusivos com acabamentos premium</li>
+      <li>✔ Sustentabilidade aliada à alta tecnologia</li>
+    </ul>
+    <a href="#comprar" class="bg-electric-blue hover:bg-blue-600 transition rounded-full px-10 py-4 font-semibold text-gray-900 uppercase tracking-wider shadow-lg shadow-electric-blue/50">
+      Compre Agora
+    </a>
+  </header>
+
+  <!-- Características Técnicas -->
+  <section class="bg-gray-800 py-16 px-6 md:px-24 text-center">
+    <h2 class="text-3xl font-bold mb-12 text-neon-green">Características Técnicas dos Produtos</h2>
+    <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+      <div class="bg-gray-700 rounded-lg p-8 shadow-lg shadow-neon-green/40">
+        <h3 class="text-xl font-semibold mb-4 text-electric-blue">Carregamento Rápido</h3>
+        <p>Com materiais tecnológicos que mantêm sua roupa sempre pronta para o uso, secagem rápida e frescor prolongado.</p>
+      </div>
+      <div class="bg-gray-700 rounded-lg p-8 shadow-lg shadow-electric-blue/40">
+        <h3 class="text-xl font-semibold mb-4 text-neon-green">Múltiplas Portas</h3>
+        <p>Design pensado para facilitar a vida, com bolsos estratégicos e funcionais para o dia a dia agitado.</p>
+      </div>
+      <div class="bg-gray-700 rounded-lg p-8 shadow-lg shadow-neon-green/40">
+        <h3 class="text-xl font-semibold mb-4 text-electric-blue">Design Compacto</h3>
+        <p>Peças que otimizam espaço no seu armário, combinando estilo e praticidade para todas as ocasiões.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prova Social -->
+  <section class="py-16 px-6 md:px-24 bg-gray-900 text-center max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold mb-12 text-neon-green">O Que Nossas Clientes Dizem</h2>
+    <div class="space-y-10 md:flex md:space-y-0 md:justify-center md:gap-12">
+      <blockquote class="bg-gray-800 rounded-lg shadow-lg p-8 max-w-sm mx-auto">
+        <p class="mb-4 italic">"Nunca me senti tão confiante e confortável com roupa feminina. A tecnologia e o estilo juntos são perfeitos!"</p>
+        <footer class="font-semibold text-electric-blue">— Mariana S.</footer>
+      </blockquote>
+      <blockquote class="bg-gray-800 rounded-lg shadow-lg p-8 max-w-sm mx-auto">
+        <p class="mb-4 italic">"Adoro os detalhes e a praticidade das peças, especialmente os bolsos funcionais que facilitam meu dia a dia."</p>
+        <footer class="font-semibold text-neon-green">— Ana L.</footer>
+      </blockquote>
+      <blockquote class="bg-gray-800 rounded-lg shadow-lg p-8 max-w-sm mx-auto">
+        <p class="mb-4 italic">"Estilo incrível com a sustentabilidade que eu buscava. Recomendo para todas as amigas que se importam com moda e planeta."</p>
+        <footer class="font-semibold text-electric-blue">— Fernanda M.</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Oferta Especial com Temporizador -->
+  <section id="comprar" class="bg-gray-800 py-16 px-6 md:px-24 text-center max-w-4xl mx-auto rounded-lg shadow-xl shadow-electric-blue/50">
+    <h2 class="text-4xl font-bold mb-6 text-neon-green">Oferta Especial por Tempo Limitado</h2>
+    <p class="text-lg mb-4">Aproveite 25% de desconto em toda a coleção feminina — só até acabar o tempo!</p>
+    <div class="text-electric-blue font-mono text-5xl mb-8" id="countdown">00:00:00</div>
+    <a href="#" onclick="alert('Redirecionando para o checkout...')" class="inline-block bg-electric-blue hover:bg-blue-600 transition rounded-full px-12 py-5 font-bold text-gray-900 uppercase tracking-wide shadow-lg shadow-electric-blue/60">
+      Comprar com Desconto
+    </a>
+  </section>
+
+  <script>
+    const countdownElement = document.getElementById('countdown');
+
+    // Oferta de 1 hora a partir do carregamento
+    const offerDuration = 60 * 60 * 1000;
+    const offerEndTime = Date.now() + offerDuration;
+
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = offerEndTime - now;
+
+      if (diff <= 0) {
+        countdownElement.textContent = "Oferta encerrada!";
+        return clearInterval(timer);
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff %= (1000 * 60 * 60);
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff %= (1000 * 60);
+      const seconds = Math.floor(diff / 1000);
+
+      countdownElement.textContent =
+        String(hours).padStart(2,'0') + ":" +
+        String(minutes).padStart(2,'0') + ":" +
+        String(seconds).padStart(2,'0');
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+  
+</body>
+</html>
